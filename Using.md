@@ -17,28 +17,30 @@ First you have to create **litehtml::context** object and load master CSS with *
 Then load HTML page into memory and convert it into 2-bytes unicode (WCHAR) on Windows or UTF-8 on Linux.
 
 Now call the litehtml::document::createFromString:
-
-    static litehtml::document::ptr createFromString(const tchar_t* str, litehtml::document_container* objPainter, litehtml::context* ctx, litehtml::css* user_styles=0);
-
+```C++
+static litehtml::document::ptr createFromString(const tchar_t* str, litehtml::document_container* objPainter, litehtml::context* ctx, litehtml::css* user_styles=0);
+```
   * **str** - HTML code
   * **objPainter** - your implementation of [document_container#litehtml__document_container litehtml::document_container]
   * **ctx** - HTML context with master CSS
   * **user_styles** - optional user CSS (applied after all other styles)
 
 **createFromString** return the litehtml::document pointer. Call litehtml::document::render(max_width) to render HTML elements:
-    m_doc->render(max_width);
+```C++
+m_doc->render(max_width);
+```
 
 The parameter **max_width** usually the browser window width. Also **render** returns the optimal width for HTML text. You can use the returned value to render elements into the optimal width. This can be useful for tooltips.
 
 Use **height** and **width** litehtml::document functions to find the width and height of the rendered document:
-
-    m_doc->height()
-    m_doc->width()
-
+```C++
+m_doc->height()
+m_doc->width()
+```
 Now call *draw* function:
-
-    m_doc->draw(hdc, m_left, m_top, &clip);
-
+```C++
+m_doc->draw(hdc, m_left, m_top, &clip);
+```
 draw accepts 4 parameters:
   * **uint_ptr hdc** - usually device context or something where to draw. For example HDC in windows. This parameter will be passed into all draw functions of [document_container#litehtml__document_container litehtml::document_container].
   * **int x, int y** - position where to draw HTML.
@@ -49,19 +51,20 @@ That's all! Your HTML page is painted!
 ##Scrolling and Clipping
 
 Scrolling of html document is released via x,y parameters of the document::draw function. For example, if you want to scroll document on 50px horizontally and 100px vertically:
-
-    m_doc->draw(hdc, -50, -100, litehtml::position(50, 100, window_width, window_height));
+```C++
+m_doc->draw(hdc, -50, -100, litehtml::position(50, 100, window_width, window_height));
+```
 
 Note, the **x** and **y** parameters are screen relative. The *clip* parameter is always document relative. Also note, defining **clip** parameter in **draw** does not guarantee the valid clipping. Some elements can be drawn out off the clipping area. litehtml just checks if the element's bounding rectangle is intersected with clipping rectangle to draw elements. So you must implement your own clipping.
 
 ##Handling the mouse
 If you want to handle the mouse you have call some functions from litehtml::document:
-
-    bool litehtml::document::on_mouse_over( int x, int y, int client_x, int client_y, position::vector& redraw_boxes );
-    bool litehtml::document::on_mouse_leave( position::vector& redraw_boxes );
-    bool litehtml::document::on_lbutton_down( int x, int y, int client_x, int client_y, position::vector& redraw_boxes );
-    bool litehtml::document::on_lbutton_up( int x, int y, int client_x, int client_y, position::vector& redraw_boxes );
-
+```
+bool litehtml::document::on_mouse_over( int x, int y, int client_x, int client_y, position::vector& redraw_boxes );
+bool litehtml::document::on_mouse_leave( position::vector& redraw_boxes );
+bool litehtml::document::on_lbutton_down( int x, int y, int client_x, int client_y, position::vector& redraw_boxes );
+bool litehtml::document::on_lbutton_up( int x, int y, int client_x, int client_y, position::vector& redraw_boxes );
+```
 All functions returns the **bool** to indicate that you have to redraw the rectangles from *redraw_boxes* vector. Also note the **x** and **y** are relative to the HTML layout. So **0,0** is the top-left corner. 
 The parameters **client_x** and **client_y** are the mouse position in the client area (draw area). These parameters are used to handle the elements with **fixed** position.
 
@@ -74,27 +77,27 @@ If you process the mouse, the clicking on anchor tag will calls the function **d
 ##Processing named anchors
 
 litehtml does not have the special handling of the named anchors. But it is easy to process the named anchors manually. You get the url with the anchor name into **document_container::on_anchor_click**. Just find the hash char (\#) and extract the name. In the example below, the variable **anchor_name** contains the anchor name:
-
-	if(!anchor_name.empty())
+```C++
+if(!anchor_name.empty())
+{
+	if(m_doc)
 	{
-		if(m_doc)
+		WCHAR selector[255];
+		StringCchPrintf(selector, 255, L"#%s", anchor_name.c_str());
+		element::ptr el = m_doc->root()->select_one(selector);
+		if(!el)
 		{
-			WCHAR selector[255];
-			StringCchPrintf(selector, 255, L"#%s", anchor_name.c_str());
-			element::ptr el = m_doc->root()->select_one(selector);
-			if(!el)
-			{
-				StringCchPrintf(selector, 255, L"[name=%s]", anchor_name.c_str());
-				el = m_doc->root()->select_one(selector);
-			}
-			if(el)
-			{
-				litehtml::position pos = el->get_placement();
-				m_top = pos.y;
-			}
+			StringCchPrintf(selector, 255, L"[name=%s]", anchor_name.c_str());
+			el = m_doc->root()->select_one(selector);
+		}
+		if(el)
+		{
+			litehtml::position pos = el->get_placement();
+			m_top = pos.y;
 		}
 	}
-
+}
+```
 The function **element::select_one** returns the first element for the CSS selector. So **select_one("\#name")** return the element with attribute **id="name"**. **el->get_placement()** returns the absolute position of the element (document relative coordinates).
 
 So, you have the position of the named anchor and now you can scroll your document into this position.
