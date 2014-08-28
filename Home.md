@@ -1,114 +1,19 @@
-#Integration litehtml into application
+##What is litehtml?
 
-To use litehtml you need some easy steps:
+litehtml is lightweight HTML/CSS rendering engine. The main goal of the litehtml library is to give the developers the easy way to show the HTML pages in theirs applications. The popular HTML engines like WebKit is too complicated for some tasks. Developer must be crazy to use something like WebKit to show some tooltips or pages in HTML format.
 
-1. Implement [litehtml::document_container](../document_container) class.
-2. Prepare and load the master CSS.
-3. Call some functions from **litehtml::document** to parse, render and draw HTML text.
+##What web standards are supported by litehtml?
 
-##Implementing litehtml::document_container
+I tried to make the support of HTML5/CSS3 in the litehtml. It is far from perfect, but the most HTML/CSS features are supported. Actually the appearance of HTML elements are defined by master CSS. The source code contains the master.css file as example, but you are free to use your own css. The list of the main HTML/CSS features supported by litehtml: text formating, tables, floating elements, absolute positioning, anchors, embedded styles, CSS classes, most CSS selectors etc.
 
-The first step to integrate litehtml into your application is implementing abstract class **litehtml::document_container**. This class draw the HTML elements and perform some actions depended of the platform.
+##What litehtml uses to draw text and images?
 
-##Load and draw HTML page
+Nothing! litehtml gives you a full freedom for using any of your favorite libraries to draw text, images and other elements. litehtml calculates the position of the HTML elements, then it calls some functions from the user implemented class to draw elements and request some imformation required for rendering. This class is very simple and the source code have some implementations of this class to show how this works.
 
-First you have to create **litehtml::context** object and load master CSS with **litehtml::context::load_master_stylesheet** function. Master CSS must contain the default styles for all HTML elements. See the master.css and example.
+##What platforms are supported by litehtml?
 
-Then load HTML page into memory and convert it into 2-bytes unicode (WCHAR) on Windows or UTF-8 on Linux.
+Initially litehtml was developed for Windows and was tested hard on this platform. But litehtml does not depends of any library except STL. So it is possible to use litehtml on any platform. litehtml can be compiled on linux - you can find the example in the sources.
 
-Now call the litehtml::document::createFromString:
-```C++
-static litehtml::document::ptr createFromString(const tchar_t* str, litehtml::document_container* objPainter, litehtml::context* ctx, litehtml::css* user_styles=0);
-```
-  * **str** - HTML code
-  * **objPainter** - your implementation of [litehtml::document_container](../document_container)
-  * **ctx** - HTML context with master CSS
-  * **user_styles** - optional user CSS (applied after all other styles)
+##What encodings are supported by litehtml?
 
-**createFromString** return the litehtml::document pointer. Call litehtml::document::render(max_width) to render HTML elements:
-```C++
-m_doc->render(max_width);
-```
-
-The parameter **max_width** usually the browser window width. Also **render** returns the optimal width for HTML text. You can use the returned value to render elements into the optimal width. This can be useful for tooltips.
-
-Use **height** and **width** litehtml::document functions to find the width and height of the rendered document:
-```C++
-m_doc->height()
-m_doc->width()
-```
-Now call *draw* function:
-```C++
-m_doc->draw(hdc, m_left, m_top, &clip);
-```
-draw accepts 4 parameters:
-  * **uint_ptr hdc** - usually device context or something where to draw. For example HDC in windows. This parameter will be passed into all draw functions of [litehtml::document_container](../document_container).
-  * **int x, int y** - position where to draw HTML.
-  * **const position\* clip** - clipping area. litehtml does not draw the elements that don't intersect the clipping rectangle. But note, you have to set your own clipping if you want to clip HTML content.
-
-That's all! Your HTML page is painted!
-
-##Scrolling and Clipping
-
-Scrolling of html document is released via x,y parameters of the document::draw function. For example, if you want to scroll document on 50px horizontally and 100px vertically:
-```C++
-m_doc->draw(hdc, -50, -100, litehtml::position(50, 100, window_width, window_height));
-```
-
-Note, the **x** and **y** parameters are screen relative. The *clip* parameter is always document relative. Also note, defining **clip** parameter in **draw** does not guarantee the valid clipping. Some elements can be drawn out off the clipping area. litehtml just checks if the element's bounding rectangle is intersected with clipping rectangle to draw elements. So you must implement your own clipping.
-
-##Handling the mouse
-If you want to handle the mouse you have call some functions from *litehtml::document*:
-```
-bool litehtml::document::on_mouse_over( int x, int y, int client_x, int client_y, position::vector& redraw_boxes );
-bool litehtml::document::on_mouse_leave( position::vector& redraw_boxes );
-bool litehtml::document::on_lbutton_down( int x, int y, int client_x, int client_y, position::vector& redraw_boxes );
-bool litehtml::document::on_lbutton_up( int x, int y, int client_x, int client_y, position::vector& redraw_boxes );
-```
-All functions returns the **bool** to indicate that you have to redraw the rectangles from *redraw_boxes* vector. Also note the **x** and **y** are relative to the HTML layout. So **0,0** is the top-left corner. 
-The parameters **client_x** and **client_y** are the mouse position in the client area (draw area). These parameters are used to handle the elements with **fixed** position.
-
-##Processing anchor click
-
-If you process the mouse, the clicking on anchor tag will calls the function [document_container::on_anchor_click](../document_container#on_anchor_click). This function gets the url of the anchor as parameter and pointer to litehtml::element. You can open the new document at this point.
-
-**NOTE:** Don't delete the document inside [document_container::on_anchor_click](../document_container#on_anchor_click), this will cause the crash. The [document_container::on_anchor_click](../document_container#on_anchor_click) is generated by **document::on_lbutton_up**, so it is safe to delete old document and show new one after **document::on_lbutton_up** is finished.
-
-##Processing named anchors
-
-litehtml does not have the special handling of the named anchors. But it is easy to process the named anchors manually. You get the url with the anchor name into [document_container::on_anchor_click](../document_container#on_anchor_click). Just find the hash char (\#) and extract the name. In the example below, the variable **anchor_name** contains the anchor name:
-```C++
-if(!anchor_name.empty())
-{
-	if(m_doc)
-	{
-		WCHAR selector[255];
-		StringCchPrintf(selector, 255, L"#%s", anchor_name.c_str());
-		element::ptr el = m_doc->root()->select_one(selector);
-		if(!el)
-		{
-			StringCchPrintf(selector, 255, L"[name=%s]", anchor_name.c_str());
-			el = m_doc->root()->select_one(selector);
-		}
-		if(el)
-		{
-			litehtml::position pos = el->get_placement();
-			m_top = pos.y;
-		}
-	}
-}
-```
-The function **element::select_one** returns the first element for the CSS selector. So **select_one("\#name")** return the element with attribute **id="name"**. **el->get_placement()** returns the absolute position of the element (document relative coordinates).
-
-So, you have the position of the named anchor and now you can scroll your document into this position.
-
-##Images
-
-litehtml does not cache the images. So if you want to increase the performance, you have to create your own images cache. Also you can implement the delayed images loading. Start image downloading in [#load_image load_image] function. If the image is not loaded return fake sizes and draw placeholder. When the image is loaded call **litehtml::document::render**, and redraw page.
-
-##Support for CSS media features
-
-litehtml support CSS @media at-rule as well are **media** attribute in the \<link\> and \<style\> html tags. To make CSS media support you need:
-
- 1. Implement [document_container::get_media_features](../document_container#get_media_features) function and fill the **media** parameter with valid media features (like width, height etc.).
- 2. Call **document::media_changed** function when any media feature is changed (for example user is changed the window size).
+litehtml does not handle the encodings. litehtml works with wchar_t (Windows) or utf-8 strings. Your application have to convert the HTML page before passing it into litehtml.
