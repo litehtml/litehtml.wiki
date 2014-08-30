@@ -37,7 +37,7 @@ Use **height** and **width** litehtml::document functions to find the width and 
 m_doc->height()
 m_doc->width()
 ```
-Now call *draw* function:
+Now call **draw** function:
 ```C++
 m_doc->draw(hdc, m_left, m_top, &clip);
 ```
@@ -47,6 +47,22 @@ draw accepts 4 parameters:
   * **const position\* clip** - clipping area. litehtml does not draw the elements that don't intersect the clipping rectangle. But note, you have to set your own clipping if you want to clip HTML content.
 
 That's all! Your HTML page is painted!
+
+##Fit to the document
+
+If you don't have the fixed size window to draw HTML, you need to get the HTML *best* width. It is very easy: **document::render** returns the best width for you.
+
+So the example looks like this:
+```C++
+int best_width = m_doc->render(max_width);
+if(best_width < max_width)
+{
+	m_doc->render(best_width);
+}
+```
+First you render document with the maximum possible width and **document::render** returns the best width for HTML. If the best width is less then maximum width, you have to render your document with the returned *best width*. Now you can use **document::width** to get the actual document width.
+
+You can use this technique to show HTML tooltips in your application or to create the HTML widgets.
 
 ##Scrolling and Clipping
 
