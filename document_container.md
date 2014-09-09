@@ -12,7 +12,7 @@ virtual uint_ptr create_font(const tchar_t* faceName, int size, int weight, font
 
 This function called by litehtml to create the font. create_font returns uint_ptr that identify the created font. 
 Parameters:
-  * **faceName** - the face name for the font. *Note*: _faceName_ can contain some fonts as described in CSS specifications. You have to select the proper font.
+  * **faceName** - the face name for the font. **Note**: **faceName** can contain some fonts as described in CSS specifications. You have to select the proper font.
   * **size** - font size in pixels.
   * **weight** - Defines from thin to thick characters. 400 is the same as normal, and 700 is the same as bold.
   * **decoration** - one or more flags:
@@ -31,7 +31,7 @@ Parameters:
 virtual void delete_font(uint_ptr hFont);
 ```
 
-delete the font created in *create_font* function
+delete the font created in [create_font](#create_font) function
 
 ###text_width
 ```C++
@@ -52,7 +52,7 @@ This function draw the text string.
 virtual int pt_to_px(int pt);
 ```
 
-Convert _points_ into _pixels_.
+Convert **points** into **pixels**.
 
 ###get_default_font_size
 ```C++
@@ -87,42 +87,42 @@ You can preload image in this function. litehtml does not cache the images, so y
 virtual void get_image_size(const tchar_t* src, const tchar_t* baseurl, litehtml::size& sz);
 ```
 
-Fill the *sz* parameter with image width and height.
+Fill the **sz** parameter with image width and height.
 
 ###draw_background
 ```C++
 virtual void draw_background(uint_ptr hdc, const litehtml::background_paint& bg);
 ```
 
-Draw the background in this function. The parameter **bg** describes the element background. Note the \<img\> html element are drawn as background.
+Draw the background in this function. The parameter **bg** describes the element background. Note the ```<img>``` html element are drawn as background.
 
 ###draw_borders
 ```C++
-virtual void draw_borders(uint_ptr hdc, const css_borders& borders, const litehtml::position& draw_pos);
+virtual void draw_borders(uint_ptr hdc, const css_borders& borders, const litehtml::position& draw_pos, bool root);
 ```
 
-Draw the element borders here. 
+Draw the element borders here. The parameter **root** is *true* if you have to draw the borders for the root element (usually this is ```<html>```).
 
 ###set_caption
 ```C++
 virtual	void set_caption(const tchar_t* caption);
 ```
 
-litehtml calls this function with \<title\> html tag text. You can use the *caption* parameter to set the window caption text into the html page title.
+litehtml calls this function with ```<title>``` html tag text. You can use the **caption** parameter to set the window caption text into the html page title.
 
 ###set_base_url
 ```C++
 virtual	void set_base_url(const tchar_t* base_url);
 ```
 
-litehtml calls this function for the \<base\> html tag to set the base url. Save this string for future use in the functions that get the _baseurl_ parameter. 
+litehtml calls this function for the ```<base>``` html tag to set the base url. Save this string for future use in the functions that get the **baseurl** parameter.
 
 ###link
 ```C++
 virtual void link(litehtml::document* doc, litehtml::element::ptr el);
 ```
 
-This function is used to process the \<link\> html tags. Note, litehtml processes the stylesheets references automatically and calls import_css function to load CSS file.
+This function is used to process the ```<link>``` html tags. Note, litehtml processes the stylesheets references automatically and calls import_css function to load CSS file.
 
 ###on_anchor_click
 ```C++
