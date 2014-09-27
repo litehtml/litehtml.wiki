@@ -10,18 +10,18 @@ Below is the list of member function you have to implement.
 virtual uint_ptr create_font(const tchar_t* faceName, int size, int weight, font_style italic, unsigned int decoration, litehtml::font_metrics* fm);
 ```
 
-This function called by litehtml to create the font. create_font returns uint_ptr that identify the created font. 
+This function called by litehtml to create the font. create_font returns uint_ptr that identify the created font.
 Parameters:
   * **faceName** - the face name for the font. **Note**: **faceName** can contain some fonts as described in CSS specifications. You have to select the proper font.
   * **size** - font size in pixels.
   * **weight** - Defines from thin to thick characters. 400 is the same as normal, and 700 is the same as bold.
   * **decoration** - one or more flags:
-    * const unsigned int font_decoration_none=0x00;
-    * const unsigned int font_decoration_underline=0x01;
-    * const unsigned int font_decoration_linethrough=0x02;
-    * const unsigned int font_decoration_overline=0x04;
+    * ```const unsigned int font_decoration_none=0x00;```
+    * ```const unsigned int font_decoration_underline=0x01;```
+    * ```const unsigned int font_decoration_linethrough=0x02;```
+    * ```const unsigned int font_decoration_overline=0x04;```
   * **fm** - you have to fill this structure with the font metrics:
-    * **height** - the recommended vertical distance between baselines when setting consecutive lines of text with the font. This is greater than ascent+descent by a quantity known as the line spacing or external leading. When space is at a premium, most fonts can be set with only a distance of ascent+descent between lines.
+    * **height** - the recommended vertical distance between baselines when setting consecutive lines of text with the font. This is greater than ```ascent+descent``` by a quantity known as the line spacing or external leading. When space is at a premium, most fonts can be set with only a distance of ```ascent+descent``` between lines.
     * **ascent** - the distance that the font extends above the baseline. Note that this is not always exactly equal to the maximum of the extents of all the glyphs in the font, but rather is picked to express the font designer's intent as to how the font should align with elements above it.
     * **descent** - the distance that the font extends below the baseline. This value is positive for typical fonts that include portions below the baseline. Note that this is not always exactly equal to the maximum of the extents of all the glyphs in the font, but rather is picked to express the font designer's intent as to how the font should align with elements below it.
     * **x_height** - height of the 'x' char (used for internal calculations).
@@ -138,19 +138,14 @@ virtual	void set_cursor(const tchar_t* cursor);
 
 Define this function to handle the CSS cursor property.
 
-###toupper
+###transform_text
 ```C++
-virtual	tchar_t toupper(const tchar_t c);
+virtual	void transform_text(litehtml::tstring& text, litehtml::text_transform tt);
 ```
-
-Convert char to upper case.
-
-###tolower
-```C++
-virtual	tchar_t tolower(const tchar_t c);
-```
-
-Convert char to lower case.
+Transform the **text** parameter according the **tt** value:
+  - **text_transform_capitalize** - make the first char upper case.
+  - **text_transform_uppercase** - make all chars upper case.
+  - **text_transform_lowercase** - make all chars lower case.
 
 ###import_css
 ```C++
