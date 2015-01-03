@@ -17,21 +17,17 @@ First you have to create **litehtml::context** object and load master CSS with *
 litehtml have 3 functions to render HTML document:
 ```C++
 static litehtml::document::ptr createFromString(const tchar_t* str, litehtml::document_container* objPainter, litehtml::context* ctx, litehtml::css* user_styles = 0);
-static litehtml::document::ptr createFromUTF8(const byte* str, litehtml::document_container* objPainter, litehtml::context* ctx, litehtml::css* user_styles = 0);
-static litehtml::document::ptr createFromStream(litehtml::instream& str, litehtml::document_container* objPainter, litehtml::context* ctx, litehtml::css* user_styles = 0);
+static litehtml::document::ptr createFromUTF8(const char* str, litehtml::document_container* objPainter, litehtml::context* ctx, litehtml::css* user_styles = 0);
 ```
 
   * **createFromString** - creates litehtml::document from tchar_t string (null terminated)
   * **createFromUTF8** - creates litehtml::document from utf-8 encoded string  (null terminated)
-  * **createFromStream** - created litehtml::document from the stream
-
+  
 On Linux the ```createFromString``` and ```createFromUTF8``` are the same, because the tchar_t strings are assumed as utf-8 encoded string.
 
 On Windows tchar_t strings are assumed as 2-bytes unicode (WCHAR) and you can use ```createFromUTF8``` to load utf-8 encoded document.
 
 If you prefer to use utf-8 on Windows for all strings, define ```LITEHTML_UTF8```.
-
-```createFromStream``` can be used to load document from the custom stream.
 
   * **str** - HTML code
   * **objPainter** - your implementation of [litehtml::document_container](document_container)
