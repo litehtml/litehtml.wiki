@@ -94,7 +94,7 @@ Fill the **sz** parameter with image width and height.
 virtual void draw_background(uint_ptr hdc, const litehtml::background_paint& bg);
 ```
 
-Draw the background in this function. The parameter **bg** describes the element background. Note the ```<img>``` html element are drawn as background.
+Draw the background in this function. The parameter **bg** describes the element background (see [background_paint](background_paint) description). Note the ```<img>``` html element are drawn as background.
 
 ###draw_borders
 ```C++

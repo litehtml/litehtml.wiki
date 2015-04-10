@@ -5,3 +5,4 @@
 
 **litehtml reference**
 * [document_container](document_container)
+* [background_paint](background_paint)
