@@ -20,7 +20,7 @@ The base URL for image. Use the document base URL if this baseurl is empty.
 ```C++
 background_attachment attachment;
 ```
-This is the [background-attachment](http://www.w3schools.com/cssref/pr_background-attachment.asp) CSS property. Can be one of the following values: 
+This is the [background-attachment](http://www.w3schools.com/cssref/pr_background-attachment.asp) CSS property. Can be one of the following values:
    * **background_attachment_scroll** - CSS ```scroll```
    * **background_attachment_fixed** -  - CSS ```fixed```
 
@@ -28,11 +28,11 @@ This is the [background-attachment](http://www.w3schools.com/cssref/pr_backgroun
 ```C++
 background_repeat repeat;
 ```
-This the [background-repeat](http://www.w3schools.com/cssref/pr_background-repeat.asp) CSS property. Can be one of the following values: 
-   * **background_repeat_repeat** - CSS ```repeat``` 
-   * **background_repeat_repeat_x** - CSS ```repeat-x``` 
-   * **background_repeat_repeat_y** - CSS ```repeat-y``` 
-   * **background_repeat_no_repeat** - CSS ```no-repeat``` 
+This the [background-repeat](http://www.w3schools.com/cssref/pr_background-repeat.asp) CSS property. Can be one of the following values:
+   * **background_repeat_repeat** - CSS ```repeat```
+   * **background_repeat_repeat_x** - CSS ```repeat-x```
+   * **background_repeat_repeat_y** - CSS ```repeat-y```
+   * **background_repeat_no_repeat** - CSS ```no-repeat```
 
 ###color
 ```C++
@@ -62,7 +62,7 @@ Defines the position of the border box.
 ```C++
 css_border_radius border_radius;
 ```
-Defines the border radius. See the [border-radius](http://www.w3schools.com/cssref/css3_pr_border-radius.asp) CSS property. The ```css_border_radius``` contains the vertical and horizontal  ```css_length``` values for every corner. Use the ```css_length::calc_percent``` function to support the percent units. Other units are converted into pixels.
+Defines the border radius. See the [border-radius](http://www.w3schools.com/cssref/css3_pr_border-radius.asp) CSS property. The ```css_border_radius``` contains the vertical and horizontal  ```css_length``` values for every corner.
 
 ###image_size
 ```C++
