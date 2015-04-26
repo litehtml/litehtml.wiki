@@ -60,9 +60,9 @@ Defines the position of the border box.
 
 ###border_radius
 ```C++
-css_border_radius border_radius;
+border_radiuses border_radius;
 ```
-Defines the border radius. See the [border-radius](http://www.w3schools.com/cssref/css3_pr_border-radius.asp) CSS property. The ```css_border_radius``` contains the vertical and horizontal  ```css_length``` values for every corner.
+Defines the border radiuses. See the [border-radius](http://www.w3schools.com/cssref/css3_pr_border-radius.asp) CSS property. The ```border_radiuses``` contains the vertical and horizontal values for every corner.
 
 ###image_size
 ```C++
