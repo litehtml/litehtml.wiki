@@ -1,22 +1,22 @@
-#litehtml::background_paint
+# litehtml::background_paint
 
 **litehtml::background_paint** class is used in ```document_container::draw_background``` function.
 
-##Data members
+## Data members
 
-###image
+### image
 ```C++
 tstring image;
 ```
 The ```image``` contains the background image URL. URL can be relative. Use the ```baseurl``` member to find the base URL for image.
 
-###baseurl
+### baseurl
 ```C++
 tstring baseurl;
 ```
 The base URL for image. Use the document base URL if this baseurl is empty.
 
-###attachment
+### attachment
 ```C++
 background_attachment attachment;
 ```
@@ -24,7 +24,7 @@ This is the [background-attachment](http://www.w3schools.com/cssref/pr_backgroun
    * **background_attachment_scroll** - CSS ```scroll```
    * **background_attachment_fixed** -  - CSS ```fixed```
 
-###repeat
+### repeat
 ```C++
 background_repeat repeat;
 ```
@@ -34,50 +34,50 @@ This the [background-repeat](http://www.w3schools.com/cssref/pr_background-repea
    * **background_repeat_repeat_y** - CSS ```repeat-y```
    * **background_repeat_no_repeat** - CSS ```no-repeat```
 
-###color
+### color
 ```C++
 web_color color;
 ```
 This member defines the [background-color](http://www.w3schools.com/cssref/pr_background-color.asp) CSS property.
 
-###clip_box
+### clip_box
 ```C++
 position clip_box;
 ```
 Defines the position of the clipping box. See the [background-clip](http://www.w3schools.com/cssref/css3_pr_background-clip.asp) CSS property.
 
-###origin_box
+### origin_box
 ```C++
 position origin_box;
 ```
 Defines the position of the origin box. See the [background-origin](http://www.w3schools.com/cssref/css3_pr_background-origin.asp) CSS property.
 
-###border_box
+### border_box
 ```C++
 position border_box;
 ```
 Defines the position of the border box.
 
-###border_radius
+### border_radius
 ```C++
 border_radiuses border_radius;
 ```
 Defines the border radiuses. See the [border-radius](http://www.w3schools.com/cssref/css3_pr_border-radius.asp) CSS property. The ```border_radiuses``` contains the vertical and horizontal values for every corner.
 
-###image_size
+### image_size
 ```C++
 size image_size;
 ```
 The size of the image. See the [background-size](http://www.w3schools.com/cssref/css3_pr_background-size.asp) CSS property.
 
-###position_x and position_y
+### position_x and position_y
 ```C++
 int position_x;
 int position_y;
 ```
 The horizontal and vertical position of the background image. See the [background-position](http://www.w3schools.com/cssref/pr_background-position.asp) CSS property. Note the position is calculated already.
 
-###is_root
+### is_root
 ```C++
 bool is_root;
 ```
