@@ -16,4 +16,4 @@ Initially litehtml was developed for Windows and was tested hard on this platfor
 
 ## What encodings are supported by litehtml?
 
-litehtml does not handle the encodings. litehtml works with wchar_t (Windows) or utf-8 strings. Your application have to convert the HTML page before passing it into litehtml.
+litehtml uses utf-8 encoding for string. Your application have to convert the HTML page before passing it into litehtml.
