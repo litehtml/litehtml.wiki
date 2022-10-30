@@ -16,25 +16,17 @@ First you have to create **litehtml::context** object and load master CSS with *
 
 litehtml have 3 functions to render HTML document:
 ```C++
-static litehtml::document::ptr createFromString(const tchar_t* str, litehtml::document_container* objPainter, litehtml::context* ctx, litehtml::css* user_styles = 0);
-static litehtml::document::ptr createFromUTF8(const char* str, litehtml::document_container* objPainter, litehtml::context* ctx, litehtml::css* user_styles = 0);
+static litehtml::document::ptr	createFromString(const char* str, litehtml::document_container* objPainter, litehtml::context* ctx, litehtml::css* user_styles = nullptr);
 ```
 
-  * **createFromString** - creates litehtml::document from tchar_t string (null terminated)
-  * **createFromUTF8** - creates litehtml::document from utf-8 encoded string  (null terminated)
+  * **createFromString** - creates litehtml::document from string (null terminated). Note string must be in UTF-8 encoding.
   
-On Linux the ```createFromString``` and ```createFromUTF8``` are the same, because the tchar_t strings are assumed as utf-8 encoded string.
-
-On Windows tchar_t strings are assumed as 2-bytes unicode (WCHAR) and you can use ```createFromUTF8``` to load utf-8 encoded document.
-
-If you prefer to use utf-8 on Windows for all strings, define ```LITEHTML_UTF8```.
-
   * **str** - HTML code
   * **objPainter** - your implementation of [litehtml::document_container](document_container)
   * **ctx** - HTML context with master CSS
   * **user_styles** - optional user CSS (applied after all other styles)
 
-**createFromString** returns the litehtml::document pointer. Call litehtml::document::render(max_width) to render HTML elements:
+**createFromString** returns the litehtml::document pointer. Call ```litehtml::document::render(max_width)``` to render HTML elements:
 ```C++
 m_doc->render(max_width);
 ```
