@@ -156,10 +156,10 @@ litehtml calls this function to load stylesheet. You have to download CSS file r
 
 ### set_clip
 ```C++
-virtual void set_clip(const litehtml::position& pos, bool valid_x, bool valid_y);
+virtual void set_clip(const litehtml::position& pos, const litehtml::border_radiuses& bdr_radius);
 ```
 
-Set the painting clip rectangle here. **valid_x** and **valid_y** are ignored. Please note, litehtml can set some clip rects. You have to save the clip positions and apply clipping on draw something.
+Set the painting clip rectangle here. ```bdr_radius``` defines borders radius for rounded rectangles. Please note, litehtml can set some clip rects. You have to save the clip positions and apply clipping on draw something.
 
 ### del_clip
 ```C++
