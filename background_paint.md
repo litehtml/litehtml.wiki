@@ -6,13 +6,13 @@
 
 ### image
 ```C++
-tstring image;
+std::string image;
 ```
 The ```image``` contains the background image URL. URL can be relative. Use the ```baseurl``` member to find the base URL for image.
 
 ### baseurl
 ```C++
-tstring baseurl;
+std::string baseurl;
 ```
 The base URL for image. Use the document base URL if this baseurl is empty.
 
