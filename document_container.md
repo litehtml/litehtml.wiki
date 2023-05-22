@@ -7,7 +7,7 @@ Below is the list of member function you have to implement.
 ### create_font
 
 ```C++
-virtual uint_ptr create_font(const tchar_t* faceName, int size, int weight, font_style italic, unsigned int decoration, litehtml::font_metrics* fm);
+virtual litehtml::uint_ptr create_font(const char* faceName, int size, int weight, litehtml::font_style italic, unsigned int decoration, litehtml::font_metrics* fm);
 ```
 
 This function called by litehtml to create the font. create_font returns uint_ptr that identify the created font.
@@ -35,14 +35,14 @@ delete the font created in [create_font](#create_font) function
 
 ### text_width
 ```C++
-virtual int text_width(const tchar_t* text, uint_ptr hFont);
+virtual int text_width(const char* text, uint_ptr hFont);
 ```
 
 Returns the text width.
 
 ### draw_text
 ```C++
-virtual void draw_text(uint_ptr hdc, const tchar_t* text, uint_ptr hFont, litehtml::web_color color, const litehtml::position& pos);
+virtual void draw_text(uint_ptr hdc, const char* text, uint_ptr hFont, litehtml::web_color color, const litehtml::position& pos);
 ```
 
 This function draw the text string.
@@ -63,7 +63,7 @@ Returns the default font size in pixels.
 
 ### get_default_font_name
 ```C++
-virtual const tchar_t* get_default_font_name();
+virtual const char* get_default_font_name();
 ```
 
 Returns the default font face name.
@@ -77,14 +77,14 @@ Draws the list marker. Use the parameter **marker** to find the marker type and 
 
 ### load_image
 ```C++
-virtual void load_image(const tchar_t* src, const tchar_t* baseurl);
+virtual void load_image(const char* src, const char* baseurl);
 ```
 
 You can preload image in this function. litehtml does not cache the images, so you have to create own images cache if you need it.
 
 ### get_image_size
 ```C++
-virtual void get_image_size(const tchar_t* src, const tchar_t* baseurl, litehtml::size& sz);
+virtual void get_image_size(const char* src, const char* baseurl, litehtml::size& sz);
 ```
 
 Fill the **sz** parameter with image width and height.
@@ -105,14 +105,14 @@ Draw the element borders here. The parameter **root** is *true* if you have to d
 
 ### set_caption
 ```C++
-virtual	void set_caption(const tchar_t* caption);
+virtual	void set_caption(const char* caption);
 ```
 
 litehtml calls this function with ```<title>``` html tag text. You can use the **caption** parameter to set the window caption text into the html page title.
 
 ### set_base_url
 ```C++
-virtual	void set_base_url(const tchar_t* base_url);
+virtual	void set_base_url(const char* base_url);
 ```
 
 litehtml calls this function for the ```<base>``` html tag to set the base url. Save this string for future use in the functions that get the **baseurl** parameter.
@@ -126,21 +126,21 @@ This function is used to process the ```<link>``` html tags. Note, litehtml proc
 
 ### on_anchor_click
 ```C++
-virtual void on_anchor_click(const tchar_t* url, litehtml::element::ptr el);
+virtual void on_anchor_click(const char* url, litehtml::element::ptr el);
 ```
 
 litehtml calls this function on anchor element click. You can open new website or do something other here.
 
 ### set_cursor
 ```C++
-virtual	void set_cursor(const tchar_t* cursor);
+virtual	void set_cursor(const char* cursor);
 ```
 
 Define this function to handle the CSS cursor property.
 
 ### transform_text
 ```C++
-virtual	void transform_text(litehtml::tstring& text, litehtml::text_transform tt);
+virtual	void transform_text(std::string& text, litehtml::text_transform tt);
 ```
 Transform the **text** parameter according the **tt** value:
   - **text_transform_capitalize** - make the first char upper case.
@@ -149,7 +149,7 @@ Transform the **text** parameter according the **tt** value:
 
 ### import_css
 ```C++
-virtual void import_css(tstring& text, const tstring& url, tstring& baseurl);
+virtual void import_css(std::string& text, const std::string& url, std::string& baseurl);
 ```
 
 litehtml calls this function to load stylesheet. You have to download CSS file referred by **url** and **baseurl** parameters and copy content into **text** parameter.
@@ -177,7 +177,7 @@ Fill the parameter **client** with the viewport position and size. Usually this 
 
 ### create_element
 ```C++
-virtual litehtml::element* create_element(const tchar_t* tag_name);
+virtual litehtml::element* create_element(const char* tag_name);
 ```
 
 Using this function you can process custom tags. Just make your own litehtml::element and return is from this function. Parameter **tag_name** is the HTML tag (a, p, table etc.).
